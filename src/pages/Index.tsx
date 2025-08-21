@@ -4,6 +4,11 @@ import Navigation from '@/components/Navigation';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import ActionsSection from '@/components/ActionsSection';
+import DonorsSection from '@/components/DonorsSection';
+import DonationSection from '@/components/DonationSection';
+import NewsSection from '@/components/NewsSection';
+import CharityWorksSection from '@/components/CharityWorksSection';
+import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
 const Index: React.FC = () => {
@@ -14,6 +19,11 @@ const Index: React.FC = () => {
         <HeroSection />
         <AboutSection />
         <ActionsSection />
+        <DonorsSection />
+        <DonationSection />
+        <NewsSection />
+        <CharityWorksSection />
+        <ContactSection />
         <Footer />
       </div>
     </LanguageProvider>
