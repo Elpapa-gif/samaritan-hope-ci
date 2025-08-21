@@ -2,41 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Definition of the design system for LE BON SAMARITAIN CI - Humanitarian colors and design tokens */
 
 @layer base {
   :root {
+    /* Humanitarian color palette */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 210 25% 15%;
 
+    /* Sky blue theme for hope and peace */
+    --primary: 195 100% 40%;          /* Deep sky blue */
+    --primary-light: 195 100% 65%;    /* Light sky blue */
+    --primary-foreground: 0 0% 100%;
+
+    /* Hope green for growth and renewal */
+    --hope: 140 60% 45%;              /* Hope green */
+    --hope-light: 140 60% 70%;        /* Light hope green */
+    --hope-foreground: 0 0% 100%;
+
+    /* Warm accent for humanity */
+    --warmth: 25 95% 60%;             /* Warm orange */
+    --warmth-light: 25 95% 80%;       /* Light warm orange */
+    --warmth-foreground: 0 0% 100%;
+
+    /* Card and surface colors */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 25% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 210 25% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Secondary and muted colors */
+    --secondary: 195 25% 95%;
+    --secondary-foreground: 210 25% 15%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 195 15% 96%;
+    --muted-foreground: 210 15% 40%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 140 30% 95%;
+    --accent-foreground: 210 25% 15%;
 
     --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 195 25% 90%;
+    --input: 195 25% 95%;
+    --ring: 195 100% 40%;
+
+    --radius: 0.75rem;
+
+    /* Gradients for humanitarian impact */
+    --gradient-sky: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-hope: linear-gradient(135deg, hsl(var(--hope)), hsl(var(--hope-light)));
+    --gradient-warm: linear-gradient(135deg, hsl(var(--warmth)), hsl(var(--warmth-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--hope)) 100%);
+    
+    /* Shadows for depth and warmth */
+    --shadow-gentle: 0 4px 20px hsl(var(--primary) / 0.1);
+    --shadow-warm: 0 8px 30px hsl(var(--warmth) / 0.15);
+    --shadow-hope: 0 6px 25px hsl(var(--hope) / 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-gentle: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-light: 195 100% 85%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --hope: 140 60% 65%;
+    --hope-light: 140 60% 80%;
+    --hope-foreground: 210 25% 15%;
+
+    --warmth: 25 95% 70%;
+    --warmth-light: 25 95% 85%;
+    --warmth-foreground: 210 25% 15%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
 
     --sidebar-background: 0 0% 98%;
 
