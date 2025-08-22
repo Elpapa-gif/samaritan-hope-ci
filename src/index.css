@@ -14,11 +14,13 @@
     --primary: 195 100% 40%;          /* Deep sky blue */
     --primary-light: 195 100% 65%;    /* Light sky blue */
     --primary-foreground: 0 0% 100%;
+    --primary-rgb: 0 128 204;         /* RGB values for primary */
 
     /* Hope green for growth and renewal */
     --hope: 140 60% 45%;              /* Hope green */
     --hope-light: 140 60% 70%;        /* Light hope green */
     --hope-foreground: 0 0% 100%;
+    --hope-rgb: 67 160 95;            /* RGB values for hope */
 
     /* Warm accent for humanity */
     --warmth: 25 95% 60%;             /* Warm orange */

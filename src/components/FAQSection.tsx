@@ -44,110 +44,147 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-20 bg-gradient-to-br from-background to-hope/5">
-      <div className="container mx-auto px-4">
+    <section id="faq" className="relative py-24 overflow-hidden">
+      {/* Background with animated gradients */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-hope/5 to-primary/10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(var(--hope-rgb),0.1),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(var(--primary-rgb),0.1),transparent_50%)]"></div>
+      </div>
+      
+      {/* Floating elements */}
+      <div className="absolute top-20 left-10 w-20 h-20 bg-hope/10 rounded-full blur-xl animate-float"></div>
+      <div className="absolute bottom-20 right-16 w-32 h-32 bg-primary/10 rounded-full blur-2xl animate-float delay-1000"></div>
+      <div className="absolute top-1/2 right-20 w-16 h-16 bg-warmth/10 rounded-full blur-lg animate-float delay-500"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-hope/10 rounded-full mb-6">
-            <HelpCircle className="w-8 h-8 text-hope" />
+        <div className="text-center mb-20 animate-fade-in">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-hope/20 to-primary/20 backdrop-blur-sm rounded-full mb-8 shadow-hope border border-hope/20 animate-float">
+            <HelpCircle className="w-10 h-10 text-hope drop-shadow-sm" />
           </div>
-          <h2 className="text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-foreground via-hope to-primary bg-clip-text text-transparent mb-6 leading-tight">
             {t('faq.title')}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
             {t('about.description')}
           </p>
           
           {/* Search Bar */}
-          <div className="relative max-w-md mx-auto mb-8">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-            <Input
-              type="text"
-              placeholder={t('faq.search')}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 bg-background border-hope/20 focus:border-hope"
-            />
+          <div className="relative max-w-lg mx-auto mb-10 group">
+            <div className="absolute inset-0 bg-gradient-to-r from-hope/20 to-primary/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 transition-colors duration-300 group-focus-within:text-hope" />
+              <Input
+                type="text"
+                placeholder={t('faq.search')}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-12 pr-6 py-4 text-lg bg-background/80 backdrop-blur-sm border-2 border-hope/20 focus:border-hope/50 rounded-2xl shadow-gentle hover:shadow-hope transition-all duration-300 focus:scale-[1.02]"
+              />
+            </div>
           </div>
 
           {/* Ask New Question Button */}
           <Button 
             onClick={handleNewQuestion}
-            variant="outline"
-            className="border-hope text-hope hover:bg-hope hover:text-white transition-all duration-300"
+            size="lg"
+            className="group relative overflow-hidden bg-gradient-to-r from-hope to-primary hover:from-hope/90 hover:to-primary/90 text-white border-0 shadow-hope hover:shadow-warm transition-all duration-500 transform hover:scale-105 px-8 py-4 rounded-2xl"
           >
-            <Mail className="w-4 h-4 mr-2" />
-            {t('faq.ask')}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <Mail className="w-5 h-5 mr-3 transition-transform duration-300 group-hover:rotate-12" />
+            <span className="font-semibold">{t('faq.ask')}</span>
           </Button>
         </div>
 
         {/* FAQ Content */}
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           {filteredFAQs.length > 0 ? (
-            <Accordion type="single" collapsible className="space-y-4">
-              {filteredFAQs.map((item) => {
+            <Accordion type="single" collapsible className="space-y-6">
+              {filteredFAQs.map((item, index) => {
                 const IconComponent = item.icon;
                 return (
                   <AccordionItem 
                     key={item.id} 
                     value={item.id}
-                    className="bg-card rounded-xl border-0 shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
+                    className="group relative overflow-hidden"
+                    style={{ animationDelay: `${index * 100}ms` }}
                   >
-                    <AccordionTrigger className="px-6 py-6 text-left hover:no-underline hover:bg-hope/5 transition-colors duration-300">
-                      <div className="flex items-start gap-4 text-left w-full">
-                        <div className="flex-shrink-0 w-10 h-10 bg-hope/10 rounded-full flex items-center justify-center mt-1">
-                          <IconComponent className="w-5 h-5 text-hope" />
+                    {/* Gradient border effect */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-hope/20 via-primary/20 to-warmth/20 rounded-3xl blur opacity-0 group-hover:opacity-100 transition-all duration-500 scale-95 group-hover:scale-100"></div>
+                    
+                    <div className="relative bg-card/80 backdrop-blur-sm rounded-3xl border border-hope/10 shadow-gentle hover:shadow-hope transition-all duration-500 transform hover:scale-[1.02] animate-fade-in">
+                      <AccordionTrigger className="px-8 py-8 text-left hover:no-underline group/trigger">
+                        <div className="flex items-start gap-6 text-left w-full">
+                          <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-hope/20 to-primary/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mt-1 border border-hope/20 shadow-gentle group-hover/trigger:shadow-hope group-hover/trigger:scale-110 transition-all duration-300">
+                            <IconComponent className="w-7 h-7 text-hope group-hover/trigger:scale-110 transition-transform duration-300" />
+                          </div>
+                          <div className="flex-grow">
+                            <h3 className="font-bold text-foreground text-xl leading-relaxed group-hover/trigger:text-hope transition-colors duration-300">
+                              {item.question}
+                            </h3>
+                          </div>
                         </div>
-                        <div className="flex-grow">
-                          <h3 className="font-semibold text-foreground text-lg leading-relaxed">
-                            {item.question}
-                          </h3>
+                      </AccordionTrigger>
+                      <AccordionContent className="px-8 pb-8 pt-0">
+                        <div className="ml-20 text-muted-foreground leading-relaxed text-lg bg-gradient-to-r from-muted/30 to-transparent p-6 rounded-2xl border-l-4 border-hope/30">
+                          {item.answer}
                         </div>
-                      </div>
-                    </AccordionTrigger>
-                    <AccordionContent className="px-6 pb-6 pt-0">
-                      <div className="ml-14 text-muted-foreground leading-relaxed">
-                        {item.answer}
-                      </div>
-                    </AccordionContent>
+                      </AccordionContent>
+                    </div>
                   </AccordionItem>
                 );
               })}
             </Accordion>
           ) : (
-            <div className="text-center py-12">
-              <Search className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground text-lg">
-                Aucune question trouvée pour "{searchTerm}"
-              </p>
+            <div className="text-center py-16 animate-fade-in">
+              <div className="relative inline-block">
+                <div className="absolute inset-0 bg-gradient-to-r from-hope/20 to-primary/20 rounded-full blur-xl"></div>
+                <div className="relative bg-card/80 backdrop-blur-sm p-8 rounded-3xl border border-hope/20 shadow-gentle">
+                  <Search className="w-16 h-16 text-muted-foreground mx-auto mb-6 animate-pulse" />
+                  <p className="text-muted-foreground text-xl">
+                    Aucune question trouvée pour "<span className="text-hope font-semibold">{searchTerm}</span>"
+                  </p>
+                </div>
+              </div>
             </div>
           )}
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center mt-16 p-8 bg-gradient-to-r from-hope/10 to-primary/10 rounded-2xl">
-          <h3 className="text-2xl font-bold text-foreground mb-4">
-            {t('hero.title')}
-          </h3>
-          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-            {t('hero.subtitle')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg"
-              className="bg-hope hover:bg-hope/90 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <Heart className="w-5 h-5 mr-2" />
-              {t('donate.now')}
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-hope text-hope hover:bg-hope hover:text-white transition-all duration-300"
-            >
-              <Phone className="w-5 h-5 mr-2" />
-              {t('contact.us')}
-            </Button>
+        <div className="relative mt-24 overflow-hidden animate-fade-in">
+          {/* Background effects */}
+          <div className="absolute inset-0 bg-gradient-to-r from-hope/20 via-primary/20 to-warmth/20 rounded-3xl blur"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-background/90 to-background/70 rounded-3xl"></div>
+          
+          <div className="relative text-center p-12 backdrop-blur-sm border border-hope/20 rounded-3xl shadow-hope">
+            <div className="absolute top-6 left-6 w-12 h-12 bg-hope/20 rounded-full blur animate-pulse"></div>
+            <div className="absolute bottom-6 right-6 w-16 h-16 bg-primary/20 rounded-full blur animate-pulse delay-700"></div>
+            
+            <h3 className="text-4xl font-bold bg-gradient-to-r from-hope via-primary to-warmth bg-clip-text text-transparent mb-6">
+              {t('hero.title')}
+            </h3>
+            <p className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
+              {t('hero.subtitle')}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <Button 
+                size="lg"
+                className="group relative overflow-hidden bg-gradient-to-r from-hope to-primary hover:from-hope/90 hover:to-primary/90 text-white border-0 shadow-hope hover:shadow-warm transition-all duration-500 transform hover:scale-105 px-10 py-4 rounded-2xl"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <Heart className="w-6 h-6 mr-3 transition-transform duration-300 group-hover:scale-110 group-hover:text-red-200" />
+                <span className="font-bold text-lg">{t('donate.now')}</span>
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg"
+                className="group relative overflow-hidden border-2 border-hope/50 text-hope hover:bg-hope hover:text-white transition-all duration-500 transform hover:scale-105 px-10 py-4 rounded-2xl backdrop-blur-sm bg-background/50"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-hope/10 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <Phone className="w-6 h-6 mr-3 transition-transform duration-300 group-hover:rotate-12" />
+                <span className="font-bold text-lg">{t('contact.us')}</span>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
