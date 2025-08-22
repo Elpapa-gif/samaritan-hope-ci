@@ -12,6 +12,7 @@ import FAQSection from '@/components/FAQSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import ChatBot from '@/components/ChatBot';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 const Index: React.FC = () => {
   return (
@@ -29,6 +30,7 @@ const Index: React.FC = () => {
         <ContactSection />
         <Footer />
         <ChatBot />
+        <WhatsAppButton />
       </div>
     </LanguageProvider>
   );
