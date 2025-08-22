@@ -11,6 +11,7 @@ import CharityWorksSection from '@/components/CharityWorksSection';
 import FAQSection from '@/components/FAQSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
+import ChatBot from '@/components/ChatBot';
 
 const Index: React.FC = () => {
   return (
@@ -27,6 +28,7 @@ const Index: React.FC = () => {
         <FAQSection />
         <ContactSection />
         <Footer />
+        <ChatBot />
       </div>
     </LanguageProvider>
   );
