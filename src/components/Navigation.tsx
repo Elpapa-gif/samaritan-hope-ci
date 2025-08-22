@@ -13,6 +13,7 @@ const Navigation: React.FC = () => {
     { key: 'nav.donors', href: '#donors' },
     { key: 'nav.news', href: '#news' },
     { key: 'nav.charity', href: '#charity' },
+    { key: 'faq.title', href: '#faq' },
     { key: 'nav.contact', href: '#contact' },
   ];
 

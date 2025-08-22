@@ -8,6 +8,7 @@ import DonorsSection from '@/components/DonorsSection';
 import DonationSection from '@/components/DonationSection';
 import NewsSection from '@/components/NewsSection';
 import CharityWorksSection from '@/components/CharityWorksSection';
+import FAQSection from '@/components/FAQSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
@@ -23,6 +24,7 @@ const Index: React.FC = () => {
         <DonationSection />
         <NewsSection />
         <CharityWorksSection />
+        <FAQSection />
         <ContactSection />
         <Footer />
       </div>
