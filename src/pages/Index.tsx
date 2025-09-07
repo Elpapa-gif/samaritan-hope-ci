@@ -1,5 +1,6 @@
 import React from 'react';
 import { LanguageProvider } from '@/context/LanguageContext';
+import DisclaimerBanner from '@/components/DisclaimerBanner';
 import Navigation from '@/components/Navigation';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
@@ -18,6 +19,7 @@ const Index: React.FC = () => {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-background">
+        <DisclaimerBanner />
         <Navigation />
         <HeroSection />
         <AboutSection />

@@ -182,6 +182,20 @@
   }
 }
 
+/* Scrolling animation for disclaimer banner */
+@keyframes scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
 @layer base {
   * {
     @apply border-border;
